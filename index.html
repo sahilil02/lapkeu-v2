@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12B886">
+  <title>LAPKEU · Laporan Keuangan</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; style-src 'self' 'unsafe-inline'; frame-src blob: data:; form-action 'none'; img-src 'self' data: blob:; font-src 'self' data:"><link href="./css/style.css" rel="stylesheet">
+  <script src="./js/config.js"></script><script src="./js/tema.js"></script>
+</head>
+<body>
+  <!-- ── Simbol SVG: maskot "Koin" & ilustrasi ──────────────────────────── -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="kg" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#FFE29A"/><stop offset=".6" stop-color="#FFC84A"/><stop offset="1" stop-color="#F5A300"/></radialGradient>
+
+ <linearGradient id="wBlue" x2=".7" y2="1"><stop stop-color="#b1f5ff"/><stop offset=".52" stop-color="#52ceff"/><stop offset="1" stop-color="#0878ef"/></linearGradient>
+ <linearGradient id="wSun" x2=".4" y2="1"><stop stop-color="#fff5ab"/><stop offset=".42" stop-color="#ffda4d"/><stop offset="1" stop-color="#ff9711"/></linearGradient>
+ <linearGradient id="wSky" x2="1" y2="1"><stop stop-color="#c3ffff"/><stop offset=".44" stop-color="#21e6e7"/><stop offset="1" stop-color="#0095c7"/></linearGradient>
+ <symbol id="lk-income" viewBox="0 0 28 28"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9V7q0-2 2-2h13l1 4" fill="#bcf3c4"/><path d="M3 8h17q2 0 2 2v13H6q-3 0-3-3Z" fill="#26c79c"/><path d="M4 11h16" opacity=".5"/><rect x="13" y="13" width="12" height="12" rx="6" fill="#fff"/><path d="M16.5 19h5M19 16.5v5" stroke-width="2.1"/></g></symbol>
+<symbol id="lk-expense" viewBox="0 0 28 28"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9V7q0-2 2-2h13l1 4" fill="#ffcf9a"/><path d="M3 8h17q2 0 2 2v13H6q-3 0-3-3Z" fill="#ff9476"/><path d="M4 11h16" opacity=".5"/><rect x="13" y="13" width="12" height="12" rx="6" fill="#fff"/><path d="M16.5 19h5" stroke-width="2.3"/></g></symbol>
+<symbol id="lk-move" viewBox="0 0 28 28"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="2.5" y="4" width="12" height="8" rx="2" fill="#90d9ff"/><path d="M3 7h11"/><rect x="13.5" y="16" width="12" height="8" rx="2" fill="#fff"/><path d="M14 19h11"/><path d="M18.5 6H21a2 2 0 0 1 2 2v4m-2.5-2.5L23 12l2.5-2.5M9.5 22H7a2 2 0 0 1-2-2v-4m2.5 2.5L5 16l-2.5 2.5"/></g></symbol>
+<symbol id="lk-bill" viewBox="0 0 28 28"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3l3 2 3-2 3 2 3-2 3 2v18l-3-1-3 2-3-2-3 2-3-2Z" fill="#fff3cd"/><path d="M9 9h7m-7 4h4"/><circle cx="19.5" cy="19" r="6" fill="#ffca4f"/><path d="m17 19 1.7 1.7 3.2-3.4"/></g></symbol>
+<symbol id="lk-save" viewBox="0 0 28 28"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="13" cy="5.5" r="3.1" fill="#ffd461" stroke="#bd7221"/><path d="M5 13q5-6 12-3l4-3v5l2 3h2v5h-3l-2 2v3h-4v-2H11v2H7v-4q-5-3-2-8Z" fill="#c4a6fa"/><path d="M4 16q-3 .1-2-3m8 0h5"/><circle cx="19" cy="15.5" r="1.2" fill="currentColor" stroke="none"/></g></symbol>
+<symbol id="lk-scan" viewBox="0 0 28 28"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9V5q0-2 2-2h4m10 0h4q2 0 2 2v4m0 10v4q0 2-2 2h-4M9 25H5q-2 0-2-2v-4"/><path d="M8.5 20V7.5h11V20l-2.7-1.5L14 20l-2.8-1.5Z" fill="#ffffff42"/><path d="M12 11h4"/><path d="M3 14.5h22" stroke="#fff38a" stroke-width="2.3"/></g></symbol>
+<linearGradient id="lapIce" x1=".25" y1=".1" x2=".6" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#d3e6fd"/></linearGradient>
+<linearGradient id="lapFur" x1=".25" y1=".1" x2=".6" y2="1"><stop stop-color="#ffd6a0"/><stop offset="1" stop-color="#db803f"/></linearGradient>
+<linearGradient id="lapOrange" x1=".25" y1=".1" x2=".6" y2="1"><stop stop-color="#ffc469"/><stop offset="1" stop-color="#fb672c"/></linearGradient>
+<linearGradient id="lapLilac" x1=".25" y1=".1" x2=".6" y2="1"><stop stop-color="#e7baff"/><stop offset="1" stop-color="#a060f2"/></linearGradient>
+<linearGradient id="lapPink" x1=".25" y1=".1" x2=".6" y2="1"><stop stop-color="#ffb2ba"/><stop offset="1" stop-color="#fc4b86"/></linearGradient>
+<linearGradient id="lapInk" x1=".25" y1=".1" x2=".6" y2="1"><stop stop-color="#4565a0"/><stop offset="1" stop-color="#152d5a"/></linearGradient>
+<symbol id="pPanda" viewBox="0 0 110 110"><circle cx="24" cy="29" r="17" fill="url(#lapInk)" stroke="#fff" stroke-width="2.5"/><circle cx="86" cy="29" r="17" fill="url(#lapInk)" stroke="#fff" stroke-width="2.5"/><circle cx="24" cy="29" r="9" fill="#496593" stroke="none" stroke-width="2.5"/><circle cx="86" cy="29" r="9" fill="#496593" stroke="none" stroke-width="2.5"/><path d="M12 61C12 6 98 6 98 61C98 104 12 104 12 61Z" stroke="white" stroke-width="3" fill="url(#lapIce)"/><g fill="url(#lapInk)"><ellipse cx="34" cy="58" rx="11" ry="14" transform="rotate(31 34 58)"/><ellipse cx="76" cy="58" rx="11" ry="14" transform="rotate(-31 76 58)"/></g><ellipse cx="37" cy="57" rx="4.5" ry="6" fill="#172b4b"/><circle cx="38" cy="55" r="1.7" fill="white"/><ellipse cx="73" cy="57" rx="4.5" ry="6" fill="#172b4b"/><circle cx="74" cy="55" r="1.7" fill="white"/><g fill="#ff8c96"><ellipse cx="29" cy="67" rx="6" ry="3"/><ellipse cx="81" cy="67" rx="6" ry="3"/></g><path d="M49 63Q55 60 61 63Q61 67 55 69Q49 67 49 63M49 70Q55 76 61 70" stroke="#172b4b" fill="#172b4b" stroke-linecap="round" stroke-width="2"/><path d="M27 38Q31 33 38 31" stroke="#fff" opacity=".8" fill="none" stroke-linecap="round" stroke-width="5"/><circle cx="32" cy="87" r="10" fill="url(#lapInk)" stroke="#fffcf4" stroke-width="2.5"/><circle cx="78" cy="87" r="10" fill="url(#lapInk)" stroke="#fffcf4" stroke-width="2.5"/><path d="M55 97C22 77 53 72 55 82C58 72 88 77 55 97" fill="#ff6686" stroke="#fff" stroke-width="2"/></symbol>
+<symbol id="pBear" viewBox="0 0 110 110"><circle cx="24" cy="29" r="17" fill="url(#lapFur)" stroke="#fff" stroke-width="2.5"/><circle cx="86" cy="29" r="17" fill="url(#lapFur)" stroke="#fff" stroke-width="2.5"/><circle cx="24" cy="29" r="9" fill="#bb663b" stroke="none" stroke-width="2.5"/><circle cx="86" cy="29" r="9" fill="#bb663b" stroke="none" stroke-width="2.5"/><path d="M12 61C12 6 98 6 98 61C98 104 12 104 12 61Z" stroke="white" stroke-width="3" fill="url(#lapFur)"/><ellipse cx="55" cy="69" rx="15" ry="12" fill="#fff0d9"/><ellipse cx="37" cy="57" rx="4.5" ry="6" fill="#172b4b"/><circle cx="38" cy="55" r="1.7" fill="white"/><ellipse cx="73" cy="57" rx="4.5" ry="6" fill="#172b4b"/><circle cx="74" cy="55" r="1.7" fill="white"/><g fill="#ff8c96"><ellipse cx="29" cy="67" rx="6" ry="3"/><ellipse cx="81" cy="67" rx="6" ry="3"/></g><path d="M49 63Q55 60 61 63Q61 67 55 69Q49 67 49 63M49 70Q55 76 61 70" stroke="#172b4b" fill="#172b4b" stroke-linecap="round" stroke-width="2"/><path d="M27 38Q31 33 38 31" stroke="#fff" opacity=".8" fill="none" stroke-linecap="round" stroke-width="5"/><circle cx="32" cy="87" r="10" fill="url(#lapFur)" stroke="#fffcf4" stroke-width="2.5"/><circle cx="78" cy="87" r="10" fill="url(#lapFur)" stroke="#fffcf4" stroke-width="2.5"/><path d="M55 97C22 77 53 72 55 82C58 72 88 77 55 97" fill="#54e5af" stroke="#fff" stroke-width="2"/></symbol>
+<symbol id="pFox" viewBox="0 0 110 110"><path d="M9 12L39 30Q55 25 71 30L101 12L93 47L101 70Q55 121 9 70L17 47Z" fill="url(#lapOrange)" stroke="#fff9e7" stroke-width="3"/><path d="M18 23L33 35L22 42ZM92 23L77 35L88 42Z" fill="#843838"/><path d="M10 67Q26 52 55 74Q84 52 100 67Q55 119 10 67Z" fill="#fff7da"/><ellipse cx="37" cy="57" rx="4.5" ry="6" fill="#172b4b"/><circle cx="38" cy="55" r="1.7" fill="white"/><ellipse cx="73" cy="57" rx="4.5" ry="6" fill="#172b4b"/><circle cx="74" cy="55" r="1.7" fill="white"/><g fill="#ff8c96"><ellipse cx="29" cy="67" rx="6" ry="3"/><ellipse cx="81" cy="67" rx="6" ry="3"/></g><path d="M48 72Q55 69 62 72Q62 78 55 80Q48 78 48 72" fill="#142847"/></symbol>
+<symbol id="pOwl" viewBox="0 0 110 110"><circle cx="41" cy="94" r="6" fill="#ff9d23" stroke="none" stroke-width="2.5"/><circle cx="69" cy="94" r="6" fill="#ff9d23" stroke="none" stroke-width="2.5"/><path d="M14 17L38 27Q55 20 72 27L96 17L92 45C113 115 -3 115 18 45Z" fill="url(#lapLilac)" stroke="white" stroke-width="3"/><circle cx="36" cy="52" r="19" fill="#fff9dd" stroke="none" stroke-width="2.5"/><circle cx="74" cy="52" r="19" fill="#fff9dd" stroke="none" stroke-width="2.5"/><circle cx="36" cy="52" r="12" fill="#22304a" stroke="none" stroke-width="2.5"/><circle cx="74" cy="52" r="12" fill="#22304a" stroke="none" stroke-width="2.5"/><circle cx="32" cy="48" r="4" fill="#fff" stroke="none" stroke-width="2.5"/><circle cx="78" cy="48" r="4" fill="#fff" stroke="none" stroke-width="2.5"/><path d="M48 65L55 59L62 65L55 74Z" fill="#ffc933"/><path d="M35 79l5 4 5-4m5 5 5 4 5-4m5-5 5 4 5-4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="pPenguin" viewBox="0 0 110 110"><circle cx="39" cy="93" r="10" fill="#ffad27" stroke="none" stroke-width="2.5"/><circle cx="71" cy="93" r="10" fill="#ffad27" stroke="none" stroke-width="2.5"/><path d="M22 48C22 -2 88 -2 88 48Q111 59 103 79Q96 82 90 74C80 109 30 109 20 74Q5 91 6 70Q7 58 22 48Z" fill="url(#lapInk)" stroke="#f7fdff" stroke-width="3"/><path d="M55 41C29 12 15 69 33 84Q55 102 77 84C95 69 81 12 55 41" fill="url(#lapIce)"/><ellipse cx="37" cy="57" rx="4.5" ry="6" fill="#172b4b"/><circle cx="38" cy="55" r="1.7" fill="white"/><ellipse cx="73" cy="57" rx="4.5" ry="6" fill="#172b4b"/><circle cx="74" cy="55" r="1.7" fill="white"/><g fill="#ff8c96"><ellipse cx="29" cy="67" rx="6" ry="3"/><ellipse cx="81" cy="67" rx="6" ry="3"/></g><path d="M46 64Q55 58 64 64L55 71Z" fill="#ffad27"/><path d="M25 76Q55 88 85 76" stroke="#ff697a" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M68 78l6 16" stroke="#ff697a" stroke-width="10"/></symbol>
+<symbol id="pOcto" viewBox="0 0 110 110"><path d="M18 55C11 -2 98 -2 92 56Q90 76 101 69C110 85 90 96 79 81Q74 104 55 87Q36 104 31 81C19 96 0 85 9 69Q20 76 18 55Z" fill="url(#lapPink)" stroke="#fff" stroke-width="3"/><path d="M27 38Q31 33 38 31" stroke="#fff" opacity=".8" fill="none" stroke-linecap="round" stroke-width="5"/><use href="#wFace" y="3"/><g fill="#ffe1e8"><circle cx="19" cy="80" r="3"/><circle cx="40" cy="86" r="3"/><circle cx="70" cy="86" r="3"/><circle cx="91" cy="80" r="3"/></g></symbol>
+<symbol id="pChick" viewBox="0 0 110 110"><circle cx="40" cy="92" r="8" fill="#ff8e32" stroke="none" stroke-width="2.5"/><circle cx="70" cy="92" r="8" fill="#ff8e32" stroke="none" stroke-width="2.5"/><path d="M17 54Q17 26 47 23Q32 7 57 19Q79 3 67 24Q93 30 93 55C118 65 97 89 86 82Q55 109 24 82C11 91 -7 65 17 54Z" fill="url(#wSun)" stroke="#fff9de" stroke-width="3"/><ellipse cx="37" cy="57" rx="4.5" ry="6" fill="#172b4b"/><circle cx="38" cy="55" r="1.7" fill="white"/><ellipse cx="73" cy="57" rx="4.5" ry="6" fill="#172b4b"/><circle cx="74" cy="55" r="1.7" fill="white"/><g fill="#ff8c96"><ellipse cx="29" cy="67" rx="6" ry="3"/><ellipse cx="81" cy="67" rx="6" ry="3"/></g><ellipse cx="55" cy="64" rx="10" ry="6" fill="#ff8322"/><path d="M27 38Q31 33 38 31" stroke="#fff" opacity=".8" fill="none" stroke-linecap="round" stroke-width="5"/></symbol>
+<symbol id="pFrog" viewBox="0 0 110 110"><circle cx="31" cy="34" r="19" fill="url(#wMint)" stroke="#fff" stroke-width="2.5"/><circle cx="79" cy="34" r="19" fill="url(#wMint)" stroke="#fff" stroke-width="2.5"/><ellipse cx="55" cy="62" rx="46" ry="33" fill="url(#wMint)" stroke="#fff" stroke-width="3"/><rect width="76" height="30" x="17" y="27" rx="15" fill="#aaef9d"/><circle cx="31" cy="36" r="13" fill="white" stroke="none" stroke-width="2.5"/><circle cx="79" cy="36" r="13" fill="white" stroke="none" stroke-width="2.5"/><ellipse cx="31" cy="36" rx="4.5" ry="6" fill="#172b4b"/><circle cx="32" cy="34" r="1.7" fill="white"/><ellipse cx="79" cy="36" rx="4.5" ry="6" fill="#172b4b"/><circle cx="80" cy="34" r="1.7" fill="white"/><g fill="#ff8c96"><ellipse cx="29" cy="67" rx="6" ry="3"/><ellipse cx="81" cy="67" rx="6" ry="3"/></g><path d="M38 59Q55 62 72 59Q55 88 38 59" fill="#193d41"/><path d="M46 70Q55 63 64 70Q55 78 46 70" fill="#ff8396"/></symbol>
+<symbol id="pBot" viewBox="0 0 110 110"><path d="M55 29V13" stroke="#9cddff" stroke-width="6"/><circle cx="55" cy="13" r="8" fill="#ffca4f" stroke="white" stroke-width="2"/><rect x="5" y="47" rx="8" width="100" height="27" fill="#23d4ee"/><rect x="13" y="26" width="84" height="65" rx="23" stroke="white" stroke-width="3" fill="url(#lapIce)"/><rect x="21" y="37" width="68" height="42" rx="17" fill="url(#lapInk)"/><path d="M34 59V52M76 59V52M48 63Q55 70 62 63" stroke="#68ffe2" stroke-linecap="round" stroke-width="5" fill="none"/><circle cx="35" cy="91" r="8" fill="url(#wSky)" stroke="#fff" stroke-width="2.5"/><circle cx="75" cy="91" r="8" fill="url(#wSky)" stroke="#fff" stroke-width="2.5"/></symbol>
+<symbol id="pRocket" viewBox="0 0 110 110"><g transform="rotate(22 55 55)"><path d="M39 77Q55 129 71 77Z" fill="#ffc034"/><path d="M36 55Q13 61 17 93L37 82H73L93 93Q97 61 74 55Z" fill="#ff6d73" stroke="#fff" stroke-width="2.5"/><path d="M32 80Q19 34 55 5Q91 34 78 80Z" fill="url(#lapIce)" stroke="#fff" stroke-width="3"/><path d="M37 27Q47 12 55 6Q63 12 73 27Z" fill="#ff6974"/><circle cx="55" cy="52" r="19" fill="url(#wSky)" stroke="#296080" stroke-width="3"/><use href="#wFace" x="28" y="26" width="55" height="55"/></g></symbol>
+<symbol id="wFace" viewBox="0 0 110 110">
+ <g fill="#112b54"><ellipse cx="39" cy="49" rx="4.7" ry="6.5"/><ellipse cx="69" cy="49" rx="4.7" ry="6.5"/></g>
+ <g fill="white"><circle cx="40" cy="46.5" r="1.7"/><circle cx="70" cy="46.5" r="1.7"/></g>
+ <g fill="#ff8296"><ellipse cx="30" cy="59" rx="6" ry="3.3"/><ellipse cx="78" cy="59" rx="6" ry="3.3"/></g>
+ <path d="M47 59Q54 66 61 59" fill="none" stroke="#14284a" stroke-width="3.7" stroke-linecap="round"/>
+ </symbol>
+ <symbol id="wGem" viewBox="0 0 110 110">
+ <path d="M42 71l-4 21m26-22 5 21M24 60Q9 64 12 76M78 59Q97 71 101 51" stroke="#ff8935" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+ <g fill="#ff9434"><path d="M42 89Q30 82 23 95Q21 102 40 99Q45 98 42 89M66 89Q78 82 85 95Q87 102 68 99Q63 98 66 89"/><circle cx="12" cy="77" r="7"/></g>
+ <path d="M95 56L90 43Q87 35 92 36L96 42Q97 27 101 29Q104 31 102 38Q112 37 107 48L104 56Z" fill="#ffb043"/>
+ <path d="M13 37L30 13L77 13L95 37L56 87Q54 90 51 87Z" fill="url(#wBlue)" stroke="#d7faff" stroke-width="2.4" stroke-linejoin="round"/>
+ <path d="M14 37L32 37L30 14ZM78 15L94 37H76L54 14Z" fill="#1698eb"/><path d="M32 37L54 14L76 37ZM15 37L53 87L31 37Z" fill="#98eaff"/>
+ <path d="M75 37H94L54 87Z" fill="#026bd7"/><path d="M31 14L32 37L54 14ZM54 14L76 37L77 14Z" fill="#daffff" opacity=".75"/>
+ <use href="#wFace"/><use href="#sparkle" width="18" height="18" x="18" y="12" color="white"/>
+ </symbol>
+ <symbol id="wStar" viewBox="0 0 110 110">
+ <path d="M47 17Q55 0 64 17L74 35L95 39Q109 42 99 54L83 70L86 92Q86 104 72 98L54 88L34 98Q21 103 23 89L26 69L10 53Q1 42 15 39L37 35Z" fill="#e88811" transform="translate(0 3)"/>
+ <path d="M47 14Q55 -1 64 14L74 32L95 36Q109 39 99 51L83 67L86 89Q86 101 72 95L54 85L34 95Q21 100 23 86L26 66L10 50Q1 39 15 36L37 32Z" fill="url(#wSun)" stroke="#fff0a5" stroke-width="2"/>
+ <path d="M46 30L53 17M17 43L28 41" fill="none" stroke="#fffbd1" stroke-linecap="round" stroke-width="5"/>
+ <use href="#wFace" y="3"/><path d="M26 68Q50 83 85 66L85 76Q50 93 25 76Z" fill="#197ee2"/><path d="M76 74L104 83L97 88L99 97L74 82Z" fill="#48a8ff"/>
+ </symbol>
+ <symbol id="wPurse" viewBox="0 0 110 110">
+ <rect x="12" y="25" width="85" height="65" rx="16" fill="#034b83" transform="rotate(-10 53 56)"/>
+ <rect x="19" y="24" width="66" height="32" rx="6" fill="#9cffee" transform="rotate(-12 52 40)"/>
+ <circle cx="71" cy="25" r="19" fill="url(#wSun)" stroke="#ffed92" stroke-width="3"/><circle cx="71" cy="25" r="11" fill="none" stroke="#ffad21" stroke-width="3"/>
+ <rect x="10" y="33" width="88" height="63" rx="16" fill="#037cae"/>
+ <rect x="10" y="31" width="88" height="60" rx="16" fill="url(#wSky)" stroke="#aeffff" stroke-width="2.5"/>
+ <rect x="80" y="51" width="26" height="22" rx="10" fill="#057aa2" stroke="#9cffff" stroke-width="2"/>
+ <circle cx="90" cy="62" r="4" fill="white"/><use href="#wFace" x="-7" y="10"/>
+ <path d="M20 46Q22 39 30 39" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/>
+ </symbol>
+ <symbol id="wWave" viewBox="0 0 110 110">
+ <path d="M85 71Q92 61 105 64Q105 76 96 80Q102 88 95 98Q81 93 80 80Z" fill="url(#wBlue)" stroke="#bbefff" stroke-width="2"/>
+ <path d="M47 24Q51 7 69 8Q61 21 72 28" fill="#48b5ff" stroke="#bbefff" stroke-width="2"/>
+ <path d="M15 60Q13 27 43 23Q71 17 85 45Q93 68 94 75Q61 100 25 83Q-2 64 15 60Z" fill="url(#wBlue)" stroke="#b7f2ff" stroke-width="2.5"/>
+ <path d="M12 67Q47 77 83 61Q91 62 89 76Q56 100 25 83Q15 78 12 67" fill="#e6faff"/>
+ <path d="M73 68Q68 94 51 95Q47 75 61 69" fill="url(#wBlue)"/>
+ <use href="#wFace" x="-5" y="1"/>
+ <path d="M25 42Q32 30 45 31" stroke="#edffff" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <use href="#sparkle" width="16" height="16" x="84" y="19" color="white"/>
+ </symbol>
+<linearGradient id="wBlush" x2=".4" y2="1"><stop stop-color="#fff9ec"/><stop offset="1" stop-color="#ffadc9"/></linearGradient>
+<linearGradient id="wMint" x2=".4" y2="1"><stop stop-color="#e2ffad"/><stop offset="1" stop-color="#33dc91"/></linearGradient>
+<symbol id="wCat" viewBox="0 0 110 110">
+<path d="M15 51Q10 25 18 13Q24 8 43 26Q54 22 67 26Q88 6 93 15Q98 25 94 52C109 111 1 105 15 51Z" fill="url(#wSun)" stroke="#fff8d6" stroke-width="3"/>
+<path fill="#f79381" d="M21 37L21 20L35 30ZM75 30L88 20L89 37Z"/>
+<path fill="#d87726" d="M44 26q3 17 5-1l5-1q2 21 6 0l5 1q-2 19 4 1Z"/>
+<ellipse cx="54" cy="66" rx="25" ry="17" fill="#fff5db"/>
+<use href="#wFace"/><path stroke="#8b5623" stroke-width="2" stroke-linecap="round" d="M25 64L5 61M26 70L8 74M83 64L103 61M82 70L101 74"/>
+<path d="M36 35Q40 32 43 35M64 35Q68 32 71 35" stroke="#fff7cc" stroke-width="3" fill="none" stroke-linecap="round"/>
+</symbol>
+<symbol id="wBun" viewBox="0 0 110 110">
+<g fill="url(#wBlush)" stroke="white" stroke-width="3"><ellipse cx="34" cy="32" rx="12" ry="27" transform="rotate(-14 34 32)"/><ellipse cx="74" cy="32" rx="12" ry="27" transform="rotate(14 74 32)"/></g>
+<path d="M31 15L37 40M78 15L72 40" stroke="#f791ad" stroke-width="9" stroke-linecap="round"/>
+<path d="M15 68C15 23 93 20 94 67Q98 96 55 96Q11 96 15 68" fill="url(#wBlush)" stroke="white" stroke-width="3"/>
+<use href="#wFace" y="13"/><g fill="#fff5f9"><ellipse cx="32" cy="92" rx="10" ry="7"/><ellipse cx="76" cy="92" rx="10" ry="7"/></g>
+</symbol>
+<symbol id="wSprout" viewBox="0 0 110 110">
+<path d="M55 43Q46 9 89 7Q84 35 55 34Q23 38 18 11Q50 8 55 34Z" fill="#62f790" stroke="#e4ffc4" stroke-width="3"/>
+<path d="M15 64Q15 35 54 31Q95 33 95 64Q98 96 54 95Q10 96 15 64" fill="url(#wMint)" stroke="#e4ffc4" stroke-width="3"/>
+<path d="M28 49L37 42" stroke="#fbffea" stroke-width="6" stroke-linecap="round"/>
+<use href="#wFace" y="10"/>
+<path d="M39 92Q33 80 25 88T39 99M69 92Q75 80 83 88T69 99" fill="#56d896"/>
+</symbol>
+
+
+      <symbol id="koin" viewBox="0 0 120 120">
+        <circle cx="60" cy="62" r="52" fill="#E08E00"/>
+        <circle cx="60" cy="58" r="52" fill="url(#kg)"/>
+        <circle cx="60" cy="58" r="42" fill="none" stroke="#F2A900" stroke-width="3" stroke-dasharray="4 6" opacity=".55"/>
+        <path d="M30 40a34 34 0 0 1 24-17" stroke="#FFF6DC" stroke-width="6" stroke-linecap="round" fill="none" opacity=".9"/>
+        <ellipse cx="45" cy="56" rx="5" ry="6.6" fill="#1F2A37"/><ellipse cx="75" cy="56" rx="5" ry="6.6" fill="#1F2A37"/>
+        <circle cx="46.8" cy="53.4" r="1.8" fill="#fff"/><circle cx="76.8" cy="53.4" r="1.8" fill="#fff"/>
+        <ellipse cx="35" cy="68" rx="7" ry="4" fill="#FF8FB1" opacity=".8"/><ellipse cx="85" cy="68" rx="7" ry="4" fill="#FF8FB1" opacity=".8"/>
+        <path d="M50 69q10 10 20 0" stroke="#1F2A37" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+        <rect x="48" y="84" width="24" height="15" rx="4" fill="#12B886"/><circle cx="60" cy="91.5" r="3" fill="#FFE29A"/>
+      </symbol>
+      <symbol id="sparkle" viewBox="0 0 24 24"><path d="M12 0c1 6 6 11 12 12-6 1-11 6-12 12-1-6-6-11-12-12C6 11 11 6 12 0z" fill="currentColor"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ── Splash ──────────────────────────────────────────────────────────── -->
+  <div id="splash" class="splash" role="status" aria-live="polite">
+    <div class="splash-inner">
+      <div id="loadPet"></div>
+      <div class="splash-title" id="splashName">LAPKEU</div>
+      <div class="splash-sub" id="splashMsg">Menyiapkan laporan…</div>
+      <div class="splash-bar"><span></span></div>
+    </div>
+  </div>
+
+  <!-- ── Halaman Login & Aktivasi ────────────────────────────────────────── -->
+  <section id="auth" class="auth d-none" aria-label="Masuk ke aplikasi">
+    <div class="auth-art">
+      <div class="d-flex align-items-center gap-3 position-relative">
+        <span class="brand-logo authLogo"></span>
+        <div><b class="font-head fs-4 authName">LAPKEU</b><div class="opacity-75 authTag">Laporan Keuangan</div></div>
+      </div>
+      <h2>Ke mana uangmu bulan ini?</h2>
+      <p>Catat transaksi, pantau saldo, dan lihat perkembangan tabungan dalam satu laporan.</p>
+      <div class="position-relative mt-4" style="height:220px;max-width:460px">
+        <span id="authPet" style="position:absolute;left:150px;top:30px"></span>
+        <svg class="sparkle" style="left:310px;top:20px;width:22px;height:22px"><use href="#sparkle"/></svg>
+        <svg class="sparkle" style="left:120px;top:170px;width:14px;height:14px;animation-delay:.8s"><use href="#sparkle"/></svg>
+        <div class="float-chip" style="left:0;top:10px"><span class="tile tile-sm" style="background:#E6FAF2;color:#0CA678"><i class="bi bi-arrow-down"></i></span><div><small class="text-2">Pemasukan</small><b>+Rp 12.000.000</b></div></div>
+        <div class="float-chip" style="right:0;top:120px;animation-delay:1.2s"><span class="tile tile-sm" style="background:#F2EEFF;color:#7C5CFC"><i class="bi bi-lock-fill"></i></span><div><small class="text-2">Data privat</small><b>Tetap aman</b></div></div>
+      </div>
+    </div>
+    <div class="auth-panel">
+      <div class="auth-card">
+        <div class="auth-brand d-lg-none"><span class="brand-logo authLogo"></span><div><b class="authName">LAPKEU</b><small class="authTag">Laporan Keuangan</small></div></div>
+        <h1 class="auth-title" id="authTitle">Selamat datang kembali</h1>
+        <p class="auth-sub" id="authSub">Masuk dengan email dan PIN akunmu.</p>
+        <div id="authSetup" class="alert-soft mb-3 d-none"><i class="bi bi-tools"></i><span>Aplikasi belum di-setup. Super Admin perlu menjalankan <b>setupAppEnvironment()</b> di editor Apps Script.</span></div>
+        <div class="seg seg-block mb-4" role="tablist" aria-label="Pilih mode">
+          <button type="button" class="active" data-auth="login" role="tab" aria-selected="true"><i class="bi bi-box-arrow-in-right"></i>Masuk</button>
+          <button type="button" data-auth="aktivasi" role="tab" aria-selected="false"><i class="bi bi-key"></i>Aktivasi Akun</button>
+        </div>
+<form id="formLogin" novalidate autocomplete="on">
+          <div class="mb-3">
+            <label class="form-label" for="lgEmail">Email</label>
+            <div class="input-icon"><i class="bi bi-envelope"></i><input type="email" class="form-control" id="lgEmail" autocomplete="username" placeholder="nama@email.com" required></div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="lgPin">PIN</label>
+            <div class="pin" data-pin>
+              <input type="password" class="pin-input" id="lgPin" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="off" aria-label="PIN minimal 6 digit">
+              <div class="pin-dots" aria-hidden="true"></div>
+              <button type="button" class="btn-icon pin-eye" aria-label="Tampilkan PIN"><i class="bi bi-eye"></i></button>
+            </div>
+          </div>
+          <div class="form-check mb-4">
+            <input class="form-check-input" type="checkbox" id="lgRemember" checked>
+            <label class="form-check-label" for="lgRemember">Ingat perangkat ini (30 hari)</label>
+          </div>
+          <button type="submit" class="btn-x btn-primary-x btn-block" id="lgBtn"><i class="bi bi-box-arrow-in-right"></i>Masuk</button>
+        </form>
+        <form id="formAktivasi" class="d-none" novalidate>
+          <div class="alert-soft info mb-3"><i class="bi bi-envelope-paper-heart"></i><span>Masukkan kode undangan dari email atau dari Super Admin, lalu buat PIN minimal 6 digit.</span></div>
+          <div class="mb-3"><label class="form-label" for="akEmail">Email</label>
+            <div class="input-icon"><i class="bi bi-envelope"></i><input type="email" class="form-control" id="akEmail" autocomplete="username" placeholder="nama@email.com" required></div></div>
+          <div class="mb-3"><label class="form-label" for="akKode">Kode undangan</label>
+            <div class="input-icon"><i class="bi bi-ticket-perforated"></i><input type="text" class="form-control text-uppercase" id="akKode" placeholder="ABCD-EFGH" maxlength="9" autocomplete="one-time-code" required></div></div>
+          <div class="mb-3"><label class="form-label" for="akPin">PIN baru</label>
+            <div class="pin" data-pin><input type="password" class="pin-input" id="akPin" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="new-password" aria-label="PIN baru"><div class="pin-dots" aria-hidden="true"></div><button type="button" class="btn-icon pin-eye" aria-label="Tampilkan PIN"><i class="bi bi-eye"></i></button></div>
+            <div class="form-hint">Minimal 6 digit angka. Hindari tanggal lahir atau angka berurutan.</div></div>
+          <div class="mb-3"><label class="form-label" for="akPin2">Ulangi PIN</label>
+            <div class="pin" data-pin><input type="password" class="pin-input" id="akPin2" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="new-password" aria-label="Ulangi PIN"><div class="pin-dots" aria-hidden="true"></div><button type="button" class="btn-icon pin-eye" aria-label="Tampilkan PIN"><i class="bi bi-eye"></i></button></div></div>
+          <div class="form-check mb-4"><input class="form-check-input" type="checkbox" id="akRemember" checked><label class="form-check-label" for="akRemember">Ingat perangkat ini</label></div>
+          <button type="submit" class="btn-x btn-accent-x btn-block" id="akBtn"><i class="bi bi-shield-check"></i>Aktifkan &amp; Masuk</button>
+        </form>
+        <p class="auth-foot">Belum punya akun? Minta Super Admin membuatkan akun untukmu.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Aplikasi (shell SPA) ────────────────────────────────────────────── -->
+  <div id="app" class="app d-none">
+    <aside class="sidebar" aria-label="Navigasi utama">
+      <div class="sb-brand"><span class="brand-logo" id="sbLogo"></span><div class="sb-brand-text"><b id="sbName">LAPKEU</b><small id="sbTag">Laporan Keuangan</small></div></div>
+      <nav class="sb-nav" id="sbNav"></nav>
+      <div class="sb-foot">
+        <button type="button" class="sb-link" data-action="logout" title="Keluar"><i class="bi bi-box-arrow-left"></i><span>Keluar</span></button>
+        <div class="sb-ver"><span>Versi Sistem</span><span id="sbVer">v1.0</span></div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="tb-brand"><span class="brand-logo" id="tbLogo"></span><h1 class="tb-title" id="tbTitle">Beranda</h1></div>
+        <div class="tb-search" role="search">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <input type="search" id="globalSearch" placeholder="Cari transaksi, dompet, atau kategori…" aria-label="Cari transaksi" autocomplete="off">
+        </div>
+        <div class="tb-actions">
+          <span id="syncState" class="sync-state" hidden><span class="spin"></span><span id="syncText">Menyimpan…</span></span>
+          <button type="button" class="btn-x btn-primary-x d-none d-md-inline-flex" data-action="trx" data-jenis="Keluar"><i class="bi bi-plus-circle"></i>Catat Transaksi</button>
+          <button type="button" class="btn-icon d-md-none" data-action="search-mobile" aria-label="Cari"><i class="bi bi-search"></i></button>
+          <div class="dropdown">
+            <button type="button" class="btn-icon" data-bs-toggle="dropdown" data-bs-auto-close="true" aria-label="Notifikasi" aria-expanded="false" id="btnNotif"><i class="bi bi-bell"></i><span class="notif-dot" id="notifDot" hidden></span></button>
+            <div class="dropdown-menu dropdown-menu-end notif-menu" id="notifMenu"></div>
+          </div>
+          <div class="dropdown">
+            <button type="button" class="user-chip" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Menu akun">
+              <span class="avatar avatar-lg" id="tbAvatar">R</span>
+              <span class="uc-text"><span class="uc-name" id="tbName">Pengguna</span><br><span class="uc-role" id="tbRole">Pengguna</span></span>
+              <i class="bi bi-chevron-down text-2 d-none d-lg-inline"></i>
+            </button>
+            <div class="dropdown-menu dropdown-menu-end" style="min-width:240px">
+              <div class="px-3 py-2"><b id="ddName">-</b><div class="text-2 small" id="ddEmail">-</div></div>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item" data-go="pengaturan"><i class="bi bi-gear"></i>Pengaturan</button>
+              <button class="dropdown-item" data-action="toggle-dark"><i class="bi bi-moon-stars"></i><span id="ddDark">Mode gelap</span></button>
+              <button class="dropdown-item" data-action="toggle-hide"><i class="bi bi-eye-slash"></i><span id="ddHide">Sembunyikan saldo</span></button>
+              <button class="dropdown-item" data-action="refresh"><i class="bi bi-arrow-clockwise"></i>Muat ulang data</button>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item text-danger" data-action="logout"><i class="bi bi-box-arrow-left text-danger"></i>Keluar</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- SEMUA halaman dimuat sekali; navigasi hanya tampil/sembunyi (0 ms) -->
+      <main id="content" class="content" tabindex="-1">
+        <section class="page" id="page-beranda" data-page="beranda" aria-label="Beranda"></section>
+        <section class="page" id="page-dompet" data-page="dompet" aria-label="Dompet"></section>
+        <section class="page" id="page-mutasi" data-page="mutasi" aria-label="Mutasi"></section>
+        <section class="page" id="page-analisis" data-page="analisis" aria-label="Analisis"></section>
+        <section class="page" id="page-tabungan" data-page="tabungan" aria-label="Tabungan"></section>
+        <section class="page" id="page-tagihan" data-page="tagihan" aria-label="Tagihan"></section>
+        <section class="page" id="page-laporan" data-page="laporan" aria-label="Laporan"></section>
+        <section class="page" id="page-kategori" data-page="kategori" aria-label="Kategori"></section>
+        <section class="page" id="page-pengaturan" data-page="pengaturan" aria-label="Pengaturan"></section>
+        <section class="page" id="page-admin" data-page="admin" aria-label="Admin"></section>
+      </main>
+    </div>
+
+    <nav class="bottomnav" aria-label="Navigasi bawah">
+      <button type="button" class="bn-item" data-go="beranda"><i class="bi bi-grid-1x2"></i>Beranda</button>
+      <button type="button" class="bn-item" data-go="mutasi"><i class="bi bi-receipt"></i>Mutasi</button>
+      <div class="text-center"><button type="button" class="bn-fab" data-action="trx" data-jenis="Keluar" aria-label="Catat transaksi"><i class="bi bi-plus-lg"></i></button></div>
+      <button type="button" class="bn-item" data-go="tagihan"><i class="bi bi-calendar2-check"></i>Tagihan<span class="nav-badge warn" data-badge="tagihan" hidden></span></button>
+      <button type="button" class="bn-item" data-action="menu"><i class="bi bi-grid-3x3-gap"></i>Lainnya</button>
+    </nav>
+  </div>
+
+  <!-- ══════════════════════════ MODAL ══════════════════════════ -->
+
+  <!-- Catat / Edit Transaksi -->
+  <div class="modal fade modal-sheet" id="mTrx" tabindex="-1" aria-labelledby="mTrxTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+      <form class="modal-content" id="formTrx" novalidate>
+        <div class="modal-header">
+          <h2 class="modal-title" id="mTrxTitle">Catat Transaksi</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+<button type="button" id="trxAuto" class="btn-x btn-tint-x mb-2" data-action="routines"><i class="bi bi-arrow-repeat"></i> Transaksi otomatis <i class="bi bi-chevron-right ms-auto"></i></button>
+          <button type="button" class="scan-cta mb-3" id="trxScan">
+            <span class="sc-ico"><i class="bi bi-upc-scan"></i></span>
+            <span class="flex-grow-1 min-w-0"><b>Scan struk dengan AI</b><small>Foto struk → nominal, tanggal &amp; kategori terisi otomatis</small></span>
+            <span class="ai-badge">AI</span><i class="bi bi-chevron-right text-2"></i>
+          </button>
+          <div class="seg seg-block seg-trx mb-3" id="trxSeg" role="radiogroup" aria-label="Jenis transaksi">
+            <button type="button" data-v="Keluar" role="radio"><i class="bi bi-arrow-up-right"></i>Pengeluaran</button>
+            <button type="button" data-v="Masuk" role="radio"><i class="bi bi-arrow-down-left"></i>Pemasukan</button>
+            <button type="button" data-v="Transfer" role="radio"><i class="bi bi-arrow-left-right"></i>Pindah Saldo</button>
+          </div>
+          <label class="form-label" for="trxNominal">Nominal</label>
+          <div class="amount-box"><span>Rp</span><input type="text" id="trxNominal" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="trxNominalErr"></div>
+          <div class="invalid-msg" id="trxNominalErr" hidden>Nominal wajib diisi.</div>
+          <div class="quick-amt" id="trxQuick">
+            <button type="button" data-add="5000">+5rb</button><button type="button" data-add="10000">+10rb</button><button type="button" data-add="20000">+20rb</button>
+            <button type="button" data-add="50000">+50rb</button><button type="button" data-add="100000">+100rb</button><button type="button" data-add="0">Reset</button>
+          </div>
+          <div id="trxNormal" class="mt-3">
+            <div id="fundingBox" class="mb-3"></div>
+            <div class="d-flex justify-content-between align-items-center"><label class="form-label mb-2">Kategori</label><button type="button" class="link-x" data-go="kategori" data-bs-dismiss="modal">Kelola</button></div>
+            <div class="pick-grid" id="trxKat" role="radiogroup" aria-label="Kategori"></div>
+            <div class="invalid-msg" id="trxKatErr" hidden>Pilih kategori.</div>
+            <div id="fundTitle" class="form-label mt-3 mb-2"></div>
+            <div class="chip-pick" id="trxDompet" role="radiogroup" aria-labelledby="fundTitle"></div>
+            <div class="invalid-msg" id="trxDompetErr" hidden>Pilih sumber dana.</div>
+            <label id="combineWrap" class="fund-switch mt-2" hidden><input id="combine" type="checkbox" class="form-check-input">Atur porsi dari beberapa sumber</label>
+            <details class="goal-list" id="spendAdmin" hidden><summary>Biaya admin (opsional)</summary><div id="spendCosts"></div></details>
+          </div>
+          <div id="trxTransfer" class="row g-2 mt-2" hidden>
+            <div class="col-6"><label class="form-label" for="trxDari">Dari dompet</label><select class="form-select" id="trxDari"></select></div>
+            <div class="col-6"><label class="form-label" for="trxKe">Ke dompet</label><select class="form-select" id="trxKe"></select></div>
+            <div class="col-12" id="transferCosts"></div>
+          </div>
+          <div class="row g-2 mt-2">
+            <div class="col-sm-6"><label class="form-label" for="trxTanggal">Tanggal &amp; waktu</label><input type="datetime-local" class="form-control" id="trxTanggal" required></div>
+            <div class="col-sm-6"><label class="form-label" for="trxCatatan">Catatan</label><input type="text" class="form-control" id="trxCatatan" maxlength="300" list="dlCatatan" placeholder="mis. Kopi susu gula aren" autocomplete="off"><datalist id="dlCatatan"></datalist></div>
+          </div>
+          <div class="mt-3" id="trxFileWrap">
+            <label class="form-label">Foto struk / bukti <span class="text-2 fw-normal">(opsional · JPG, PNG, PDF · maks 5 MB)</span></label>
+            <input type="file" id="trxFile" accept="image/jpeg,image/png,application/pdf" hidden>
+            <button type="button" class="dropzone" id="trxDrop">
+              <span class="dz-thumb" id="trxThumb"><i class="bi bi-camera"></i></span>
+              <span class="flex-grow-1"><b id="trxFileName">Ambil foto atau pilih file</b><small class="d-block text-2" id="trxFileInfo">Foto otomatis dikompres agar cepat terkirim</small></span>
+              <span class="btn-icon" id="trxFileClear" role="button" aria-label="Hapus file" hidden><i class="bi bi-x-lg"></i></span>
+            </button>
+          </div>
+          <label class="share-ui form-label mt-3">Visibilitas</label>
+          <div class="share-ui seg seg-block seg-priv" id="trxPriv" role="radiogroup" aria-label="Visibilitas">
+            <button type="button" data-v="Bersama" role="radio"><i class="bi bi-people-fill"></i>Bersama</button>
+            <button type="button" data-v="Privat" role="radio"><i class="bi bi-lock-fill"></i>Privat</button>
+          </div>
+          <div class="share-ui form-hint" id="trxPrivHint">Atur siapa saja yang bisa melihat transaksi ini.</div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-x btn-soft-x" id="trxSaveMore"><i class="bi bi-plus-lg"></i>Simpan &amp; Tambah</button>
+          <button type="submit" class="btn-x btn-primary-x" id="trxSave"><i class="bi bi-check2-circle"></i>Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- v1.4 · Scan struk dengan AI: foto → AI membaca → validasi → simpan -->
+  <div class="modal fade modal-sheet" id="mScan" tabindex="-1" aria-labelledby="mScanTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+      <form class="modal-content" id="formScan" novalidate>
+        <div class="modal-header">
+          <h2 class="modal-title d-flex align-items-center gap-2" id="mScanTitle"><span class="ai-badge lg"><i class="bi bi-stars"></i>AI</span>Scan Struk</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+
+          <!-- Langkah 1 · ambil foto -->
+          <div data-sc-step="pilih">
+            <div class="seg seg-block seg-trx mb-3" id="scJenisAwal" role="radiogroup" aria-label="Jenis transaksi">
+              <button type="button" data-v="Keluar" role="radio"><i class="bi bi-arrow-up-right"></i>Pengeluaran</button>
+              <button type="button" data-v="Masuk" role="radio"><i class="bi bi-arrow-down-left"></i>Pemasukan</button>
+            </div>
+            <div class="alert-soft info mb-3" id="scBelum" hidden></div>
+            <div class="scan-hero" id="scHero">
+              <div class="scan-frame" aria-hidden="true">
+                <i class="bi bi-receipt-cutoff"></i>
+                <span class="sf-c tl"></span><span class="sf-c tr"></span><span class="sf-c bl"></span><span class="sf-c br"></span>
+                <span class="sf-line"></span>
+              </div>
+              <b>Foto struk, nota, atau bukti transfer</b>
+<small>Pastikan foto jelas. Konfirmasi hasil sebelum menyimpan.</small>
+<div class="scan-btns">
+                <button type="button" class="btn-x btn-primary-x" id="scKamera"><i class="bi bi-camera"></i>Ambil Foto</button>
+                <button type="button" class="btn-x btn-soft-x" id="scGaleri"><i class="bi bi-image"></i>Pilih dari Galeri</button>
+              </div>
+              <input type="file" id="scFileKamera" accept="image/*" capture="environment" hidden>
+              <input type="file" id="scFileGaleri" accept="image/*" hidden>
+            </div>
+            <ul class="scan-tips">
+              <li><i class="bi bi-brightness-high"></i><span>Cahaya cukup, tanpa bayangan atau pantulan</span></li>
+              <li><i class="bi bi-aspect-ratio"></i><span>Seluruh struk masuk bingkai, terutama baris TOTAL</span></li>
+<li><i class="bi bi-shield-lock"></i><span>Foto yang dipilih untuk dipindai akan dikirim ke penyedia AI aktif. Gunakan input manual bila tidak ingin membagikan foto.</span></li>
+            </ul>
+          </div>
+
+          <!-- Langkah 2 · AI membaca -->
+          <div data-sc-step="baca" hidden>
+            <div class="scan-read">
+              <div class="scan-photo"><img id="scFotoBaca" alt="Foto struk yang sedang dibaca"><span class="sf-line"></span></div>
+              <div class="min-w-0">
+                <div class="scan-status"><span class="spin"></span><div class="min-w-0"><b id="scStatus">Membaca struk…</b><small id="scStatusSub">Biasanya 3–10 detik</small></div></div>
+                <ol class="scan-steps" id="scSteps">
+                  <li data-s="1"><i class="bi"></i>Menyiapkan foto</li>
+                  <li data-s="2"><i class="bi"></i>Mengirim ke AI</li>
+                  <li data-s="3"><i class="bi"></i>Membaca nominal &amp; tanggal</li>
+                  <li data-s="4"><i class="bi"></i>Mencocokkan kategori</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <!-- Langkah 2b · gagal dibaca -->
+          <div data-sc-step="gagal" hidden>
+            <div class="scan-fail">
+              <img id="scGagalFoto" alt="">
+              <div class="min-w-0">
+                <span class="tile tile-lg" style="background:var(--warn-bg);color:var(--c-sunny-text)"><i class="bi bi-emoji-frown"></i></span>
+                <h3 id="scGagalJudul">Struk belum terbaca</h3>
+                <p id="scGagalPesan"></p>
+                <p class="small text-2 mb-2">Coba foto lebih dekat dan terang, atau isi manual — foto tetap terlampir sebagai bukti.</p>
+                <button type="button" class="btn-x btn-tint-x btn-sm-x" data-action="ai-setup" id="scGagalAdmin" hidden><i class="bi bi-gear"></i>Buka pengaturan AI</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Langkah 3 · VALIDASI sebelum disimpan -->
+          <div data-sc-step="cek" hidden>
+            <div class="scan-cek">
+              <aside class="scan-side" id="scSide">
+                <div class="scan-sum">
+                  <button type="button" class="scan-thumb" id="scThumb" aria-expanded="false" aria-controls="scZoom" title="Tampilkan foto struk"><img id="scFotoCek" alt=""><i class="bi bi-arrows-angle-expand"></i></button>
+                  <div class="min-w-0 flex-grow-1">
+                    <div class="d-flex flex-wrap gap-1 mb-1" id="scChips"></div>
+                    <b class="d-block text-truncate" id="scMerchant"></b>
+                    <small class="text-2 d-block text-truncate" id="scMeta"></small>
+                  </div>
+                </div>
+                <div class="scan-zoom" id="scZoom"><img id="scFotoZoom" alt="Foto struk untuk dicocokkan"></div>
+              </aside>
+              <div class="scan-form min-w-0">
+                <div class="scan-warn" id="scWarn" aria-live="polite"></div>
+                <div class="seg seg-block seg-trx mt-3" id="scJenis" role="radiogroup" aria-label="Jenis transaksi">
+                  <button type="button" data-v="Keluar" role="radio"><i class="bi bi-arrow-up-right"></i>Pengeluaran</button>
+                  <button type="button" data-v="Masuk" role="radio"><i class="bi bi-arrow-down-left"></i>Pemasukan</button>
+                </div>
+                <label class="form-label mt-3 d-flex align-items-center gap-2" for="scNominal">Nominal <span id="scConfTotal"></span></label>
+                <div class="amount-box" id="scNominalBox"><span>Rp</span><input type="text" id="scNominal" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="scNominalErr"></div>
+                <div class="invalid-msg" id="scNominalErr" hidden>Nominal wajib diisi.</div>
+                <details class="scan-items mt-2" id="scItems" hidden>
+                  <summary><i class="bi bi-list-check"></i><span id="scItemsJudul"></span><span class="ms-auto amt" id="scItemsTotal"></span><i class="bi bi-chevron-down si-chev"></i></summary>
+                  <div class="si-body" id="scItemsBody"></div>
+                </details>
+                <div class="row g-2 mt-1">
+                  <div class="col-sm-6"><label class="form-label d-flex align-items-center gap-2" for="scTanggal">Tanggal &amp; waktu <span id="scConfTgl"></span></label><input type="datetime-local" class="form-control" id="scTanggal"></div>
+                  <div class="col-sm-6"><label class="form-label d-flex align-items-center gap-2" for="scCatatan">Catatan <span id="scConfToko"></span></label><input type="text" class="form-control" id="scCatatan" maxlength="300" autocomplete="off" placeholder="mis. Belanja di Indomaret"></div>
+                </div>
+                <label class="form-label mt-3 mb-2 d-flex align-items-center gap-2">Kategori <span id="scConfKat"></span></label>
+                <div class="pick-grid" id="scKat" role="radiogroup" aria-label="Kategori"></div>
+                <div class="invalid-msg" id="scKatErr" hidden>Pilih kategori.</div>
+                <label class="form-label mt-3 mb-2">Dompet</label>
+                <div class="chip-pick" id="scDompet" role="radiogroup" aria-label="Dompet"></div>
+                <div class="invalid-msg" id="scDompetErr" hidden>Pilih dompet.</div>
+                <div class="form-hint" id="scDompetHint"></div>
+                <label class="share-ui form-label mt-3">Visibilitas</label>
+                <div class="share-ui seg seg-block seg-priv" id="scPriv" role="radiogroup" aria-label="Visibilitas">
+                  <button type="button" data-v="Bersama" role="radio"><i class="bi bi-people-fill"></i>Bersama</button>
+                  <button type="button" data-v="Privat" role="radio"><i class="bi bi-lock-fill"></i>Privat</button>
+                </div>
+                <label class="scan-check mt-3"><input type="checkbox" class="form-check-input" id="scLampir" checked><span><b>Lampirkan foto sebagai bukti</b><small id="scLampirInfo">Terlampir pada transaksi</small></span></label>
+                <label class="scan-check confirm" id="scSetujuBox"><input type="checkbox" class="form-check-input" id="scSetuju"><span><b>Data sudah saya cocokkan dengan struk</b><small>AI bisa salah baca. Periksa nominal, tanggal, dan kategori sebelum menyimpan.</small></span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer" id="scFoot"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Detail transaksi -->
+  <div class="modal fade modal-sheet" id="mDetail" tabindex="-1" aria-labelledby="mDetailTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header"><h2 class="modal-title" id="mDetailTitle">Detail Transaksi</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+        <div class="modal-body" id="detailBody"></div>
+        <div class="modal-footer" id="detailFoot"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dompet -->
+<div class="modal fade modal-sheet" id="mHomeWallets" tabindex="-1" aria-labelledby="homeSettingsTitle">
+ <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content">
+ <div class="modal-header"><h2 class="modal-title" id="homeSettingsTitle">Atur dompet di Beranda</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+ <div class="modal-body">
+ <div class="sum-box" aria-live="polite"><div><small>Total saldo Beranda</small><b id="homeTotal" class="amt"></b><small id="homeHowMany"></small></div><i class="bi bi-house-heart"></i></div>
+ <p class="pick-help">Matikan <b>Kartu</b> untuk menyembunyikan dompet sekaligus mengeluarkan saldonya dari total. Kamu bisa mengaktifkan <b>Saldo</b> secara terpisah.</p>
+ <div class="home-legend"><span>Dompet</span><span>Kartu</span><span>Saldo</span></div>
+ <div id="homeList"></div>
+ <p class="pick-help mb-0"><i class="bi bi-info-circle"></i> Matikan Saldo untuk mengecualikan saldo, pemasukan dan pengeluaran dari ringkasan utama, analisis, serta laporan gabungan. Pilih dompet di Mutasi atau Laporan untuk melihat rinciannya.</p>
+ </div>
+ <div class="modal-footer"><button type="button" id="homeReset" class="link-x me-auto">Aktifkan semua</button><button type="button" id="homeSave" class="btn-x btn-primary-x"><i class="bi bi-check2"></i>Simpan</button></div>
+ </div></div>
+</div>
+  <div class="modal fade modal-sheet" id="mDompet" tabindex="-1" aria-labelledby="mDompetTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" id="formDompet" novalidate>
+        <div class="modal-header"><h2 class="modal-title" id="mDompetTitle">Dompet Baru</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+        <div class="modal-body">
+
+<div id="brandPreview"></div>
+<div id="dpTabs" class="design-tabs" role="group" aria-label="Atur dompet"><button type="button" data-pane="dpDetails">Detail</button><button type="button" data-pane="dpLogos"><i class="bi bi-image"></i> Logo</button><button type="button" data-pane="dpPets"><i class="bi bi-emoji-smile"></i> Maskot</button></div>
+<div id="dpDetails">
+          <div class="mb-3"><label class="form-label" for="dpNama">Nama dompet</label><input class="form-control" id="dpNama" maxlength="40" placeholder="mis. BCA Utama" required></div>
+          <div class="row g-2 mb-3">
+            <div class="col-6"><label class="form-label" for="dpJenis">Jenis</label>
+              <select class="form-select" id="dpJenis"><option>Cash</option><option>Rekening Bank</option><option>E-Wallet</option><option value="__custom">Lainnya (custom)…</option></select></div>
+            <div class="col-6"><label class="form-label" for="dpSaldo">Saldo awal</label><input class="form-control" id="dpSaldo" inputmode="numeric" placeholder="0"></div>
+<div class="col-12"><label class="form-label" for="dpFloor">Saldo minimum (Rp)</label><input class="form-control" id="dpFloor" inputmode="numeric" maxlength="17" placeholder="0"><div class="form-hint">Dana ini dilindungi. Bila saldo bebas kurang, kamu dapat menunda sisa pembayaran.</div></div>
+            <div class="col-12" id="dpCustomWrap" hidden><input class="form-control" id="dpJenisCustom" maxlength="30" placeholder="Tulis jenis, mis. Kartu Kredit"></div>
+          </div>
+          <label class="share-ui form-label">Visibilitas</label>
+          <div class="share-ui seg seg-block seg-priv" id="dpPriv"><button type="button" data-v="Bersama"><i class="bi bi-people-fill"></i>Bersama</button><button type="button" data-v="Privat"><i class="bi bi-lock-fill"></i>Privat</button></div>
+          <div class="share-ui form-hint">Dompet bersama dapat digunakan anggota grup berbagi.</div>
+<div class="home-box">
+<b class="form-label"><i class="bi bi-house-door"></i> Beranda</b>
+<label class="home-switch">Tampilkan kartu di Beranda<input id="dpCard" type="checkbox" role="switch"></label>
+<label class="home-switch">Hitung saldo dan arus kas utama<input id="dpSum" type="checkbox" role="switch"></label>
+<small>Jika dinonaktifkan, pemasukan dan pengeluaran tetap tercatat di dompet ini.</small>
+</div></div>
+<div id="dpLogos" hidden>
+<div class="pick-caption"><strong id="logoCurrent"></strong><button id="dpLogoUpload" class="link-x" type="button">Unggah logo</button><input type="file" accept="image/jpeg,image/webp,image/png" id="dpLogoFile" hidden></div>
+<div class="logo-tools"><input id="logoFind" type="search" aria-label="Cari logo" class="form-control" placeholder="Cari logo…"><select id="logoType" class="form-select" aria-label="Kelompok logo"><option value="all">Semua</option><option value="bank">Bank</option><option value="digital">Digital</option></select></div>
+<div class="logo-tools2"><button type="button" data-logo="auto">Otomatis</button><button type="button" data-logo="custom">Ikon umum</button><span id="logoCount" aria-live="polite"></span></div>
+<div id="brandPicker" aria-label="Pilihan logo dompet"></div>
+<p class="pick-help">Logo otomatis mengikuti nama dompet. Untuk logo sendiri, gunakan PNG, JPG atau WebP hingga 5 MB.</p>
+<label class="form-label">Warna penanda dan latar logo sendiri</label><div class="swatches" id="dpWarna"></div>
+</div>
+<div id="dpPets" hidden>
+<div class="pick-caption"><strong>Maskot kartu</strong><button id="dpPetUpload" class="link-x" type="button">Unggah maskot</button><input type="file" accept="image/jpeg,image/webp,image/png" id="dpPetFile" hidden></div>
+<div id="petGrid"></div>
+<p class="pick-help" id="dpPetNote" hidden>Maskot disembunyikan di Edit desain. Aktifkan “Tampilkan maskot” untuk melihatnya di Beranda.</p>
+<p class="pick-help">Pilih maskot, sembunyikan, atau unggah gambar sendiri. Gunakan PNG transparan agar latar kartu tetap terlihat. JPG dan WebP juga didukung hingga 5 MB.</p>
+</div>
+
+        </div>
+        <div class="modal-footer"><button type="button" class="btn-x btn-danger-x me-auto" id="dpDel" hidden><i class="bi bi-archive"></i>Arsipkan</button><button type="submit" class="btn-x btn-primary-x"><i class="bi bi-check2-circle"></i>Simpan</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Kategori -->
+  <div class="modal fade modal-sheet" id="mKategori" tabindex="-1" aria-labelledby="mKatTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" id="formKategori" novalidate>
+        <div class="modal-header"><h2 class="modal-title" id="mKatTitle">Kategori Baru</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+        <div class="modal-body">
+          <div class="d-flex align-items-center gap-3 mb-3"><span class="tile tile-lg" id="ktPreview"><i class="bi bi-tag"></i></span><div class="flex-grow-1"><label class="form-label" for="ktNama">Nama kategori</label><input class="form-control" id="ktNama" maxlength="40" placeholder="mis. Boba & Dessert" required></div></div>
+          <label class="form-label">Jenis</label>
+          <div class="seg seg-block seg-trx mb-3" id="ktJenis"><button type="button" data-v="Keluar">Pengeluaran</button><button type="button" data-v="Masuk">Pemasukan</button></div>
+          <label class="form-label">Ikon</label><div class="icon-grid mb-3" id="ktIkon"></div>
+          <label class="form-label">Warna</label><div class="swatches mb-3" id="ktWarna"></div>
+          <div class="form-check form-switch" id="ktStatusWrap" hidden><input class="form-check-input" type="checkbox" id="ktAktif" checked><label class="form-check-label" for="ktAktif">Kategori aktif</label></div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn-x btn-danger-x me-auto" id="ktDel" hidden><i class="bi bi-trash3"></i>Hapus</button><button type="submit" class="btn-x btn-primary-x"><i class="bi bi-check2-circle"></i>Simpan</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Tabungan -->
+  <div class="modal fade modal-sheet" id="mTabungan" tabindex="-1" aria-labelledby="mTabTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <form class="modal-content" id="formTabungan" novalidate>
+        <div class="modal-header"><h2 class="modal-title" id="mTabTitle">Pos Tabungan Baru</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+        <div class="modal-body">
+          <div class="mb-3"><label class="form-label" for="tbNama">Nama impian</label><input class="form-control" id="tbNama" maxlength="60" placeholder="mis. Liburan ke Jepang" required></div>
+          <div class="row g-2 mb-3">
+            <div class="col-6"><label class="form-label" for="tbTarget">Target (Rp)</label><input class="form-control" id="tbTarget" inputmode="numeric" placeholder="20.000.000" required></div>
+            <div class="col-6"><label class="form-label" for="tbTgl">Target tanggal</label><input type="date" class="form-control" id="tbTgl"></div>
+            <div class="col-12" id="tbAwalWrap"><label class="form-label" for="tbAwal">Saldo awal (opsional)</label><input class="form-control" id="tbAwal" inputmode="numeric" placeholder="0"><label class="form-label mt-2" for="tbPocket">Sisihkan saldo awal dari dompet</label><select id="tbPocket" class="form-select"></select><div class="form-hint">Saldo awal diambil dari saldo bebas dompet pilihanmu.</div></div>
+          </div>
+          <div class="mb-3"><label class="form-label" for="tbCatatan">Deskripsi</label><input class="form-control" id="tbCatatan" maxlength="200" placeholder="mis. Tiket pesawat promo + JR Pass"></div>
+          <label class="form-label">Ikon</label><div class="icon-grid mb-3" id="tbIkon"></div>
+          <label class="form-label">Warna</label><div class="swatches mb-3" id="tbWarna"></div>
+          <div id="goalCoverEditor" class="mb-3"></div><input type="file" id="coverFile" accept="image/png,image/jpeg,image/webp" hidden>
+          <label class="share-ui form-label">Visibilitas</label>
+          <div class="share-ui seg seg-block seg-priv" id="tbPriv"><button type="button" data-v="Bersama"><i class="bi bi-people-fill"></i>Bersama</button><button type="button" data-v="Privat"><i class="bi bi-lock-fill"></i>Pribadi</button></div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn-x btn-danger-x me-auto" id="tbDel" hidden><i class="bi bi-trash3"></i>Hapus</button><button type="submit" class="btn-x btn-primary-x"><i class="bi bi-check2-circle"></i>Simpan</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Setor / Tarik tabungan -->
+  <div class="modal fade modal-sheet" id="mSetor" tabindex="-1" aria-labelledby="mSetorTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <form class="modal-content" id="formSetor" novalidate>
+        <div class="modal-header"><h2 class="modal-title" id="mSetorTitle">Setor Tabungan</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+        <div class="modal-body">
+          <div class="list-row" id="stInfo"></div>
+          <div class="seg seg-block mb-3" id="stJenis"><button type="button" data-v="Setor"><i class="bi bi-plus-circle"></i>Setor</button><button type="button" data-v="Tarik"><i class="bi bi-dash-circle"></i>Tarik</button></div>
+          <label class="form-label" for="stNominal">Nominal</label>
+          <div class="amount-box mb-3"><span>Rp</span><input type="text" id="stNominal" inputmode="numeric" placeholder="0" autocomplete="off"></div>
+          <label class="form-label" for="stDompet" id="stDompetLbl">Ambil dari dompet</label>
+          <select class="form-select mb-1" id="stDompet"></select>
+<label class="form-label mt-2" for="stTarget" id="stTargetLabel">Dompet tujuan</label><select id="stTarget" class="form-select"></select><div class="form-hint mb-3" id="stHint"></div>
+          <div class="mb-3" id="savingCosts"></div>
+          <label class="form-label" for="stCatatan">Catatan</label><input class="form-control" id="stCatatan" maxlength="200" placeholder="mis. Sisihkan gaji bulan ini">
+        </div>
+        <div class="modal-footer"><button type="submit" class="btn-x btn-primary-x" id="stSave"><i class="bi bi-check2-circle"></i>Simpan</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Tagihan -->
+  <div class="modal fade modal-sheet" id="mTagihan" tabindex="-1" aria-labelledby="mTgTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <form class="modal-content" id="formTagihan" novalidate>
+        <div class="modal-header"><h2 class="modal-title" id="mTgTitle">Tagihan Baru</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+        <div class="modal-body">
+          <label class="form-label">Jenis cepat</label>
+          <div class="chip-pick mb-3" id="tgPreset"></div>
+          <div class="mb-3"><label class="form-label" for="tgNama">Nama tagihan</label><input class="form-control" id="tgNama" maxlength="60" placeholder="mis. Listrik Rumah" required></div>
+          <div class="row g-2 mb-3">
+            <div class="col-6"><label class="form-label" for="tgNominal">Nominal (Rp)</label><input class="form-control" id="tgNominal" inputmode="numeric" placeholder="450.000" required></div>
+            <div class="col-6"><label class="form-label" for="tgTempo">Jatuh tempo</label><input type="date" class="form-control" id="tgTempo" required></div>
+          </div>
+          <div class="d-flex align-items-center justify-content-between gap-3 mb-2">
+            <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" id="tgUlang"><label class="form-check-label" for="tgUlang">Berulang otomatis</label></div>
+            <select class="form-select w-auto" id="tgPeriode" aria-label="Periode"><option>Bulanan</option><option>Mingguan</option><option>3 Bulanan</option><option>6 Bulanan</option><option>Tahunan</option></select>
+          </div>
+          <div class="form-hint mb-3">Saat ditandai lunas, tagihan periode berikutnya dibuat otomatis.</div>
+          <div class="row g-2 mb-3">
+            <div class="col-6"><label class="form-label" for="tgKategori">Kategori</label><select class="form-select" id="tgKategori"></select></div>
+            <div class="col-6"><label class="form-label" for="tgDompet">Dompet bayar</label><select class="form-select" id="tgDompet"></select></div>
+          </div>
+          <div class="mb-3"><label class="form-label" for="tgCatatan">Catatan</label><input class="form-control" id="tgCatatan" maxlength="200" placeholder="mis. IDPEL 5321… / autodebet"></div>
+          <label class="share-ui form-label">Visibilitas</label>
+          <div class="share-ui seg seg-block seg-priv" id="tgPriv"><button type="button" data-v="Bersama"><i class="bi bi-people-fill"></i>Bersama</button><button type="button" data-v="Privat"><i class="bi bi-lock-fill"></i>Privat</button></div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn-x btn-danger-x me-auto" id="tgDel" hidden><i class="bi bi-trash3"></i>Hapus</button><button type="submit" class="btn-x btn-primary-x"><i class="bi bi-check2-circle"></i>Simpan</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Tandai lunas -->
+  <div class="modal fade modal-sheet" id="mBayar" tabindex="-1" aria-labelledby="mBayarTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" id="formBayar" novalidate>
+        <div class="modal-header"><h2 class="modal-title" id="mBayarTitle">Tandai Lunas</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+        <div class="modal-body">
+          <div class="list-row" id="byInfo"></div>
+          <div class="form-check form-switch mb-3"><input class="form-check-input" type="checkbox" id="byCatat" checked><label class="form-check-label" for="byCatat">Catat sebagai pengeluaran di dompet</label></div>
+          <div id="byFields" class="row g-2">
+            <div class="col-6"><label class="form-label" for="byDompet">Dompet</label><select class="form-select" id="byDompet"></select></div>
+            <div class="col-6"><label class="form-label" for="byKategori">Kategori</label><select class="form-select" id="byKategori"></select></div>
+            <div class="col-6"><label class="form-label" for="byNominal">Nominal dibayar</label><input class="form-control" id="byNominal" inputmode="numeric"></div>
+            <div class="col-6"><label class="form-label" for="byTanggal">Tanggal bayar</label><input type="datetime-local" class="form-control" id="byTanggal"></div>
+            <div class="col-12"><div id="billFunds" aria-live="polite"></div></div>
+          </div>
+          <div class="alert-soft info mt-3" id="byNext" hidden></div>
+        </div>
+        <div class="modal-footer"><button type="submit" class="btn-x btn-primary-x"><i class="bi bi-check2-all"></i>Tandai Lunas</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Konfirmasi umum -->
+  <div class="modal fade" id="mConfirm" tabindex="-1" aria-labelledby="cfTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content text-center">
+        <div class="modal-body pt-4">
+          <span class="tile tile-lg mb-3" id="cfIcon" style="background:var(--danger-bg);color:var(--c-expense-text)"><i class="bi bi-exclamation-triangle"></i></span>
+          <h2 class="modal-title mb-2" id="cfTitle">Yakin?</h2>
+          <p class="text-2 mb-0" id="cfBody"></p>
+        </div>
+        <div class="modal-footer justify-content-center border-0 pt-0 pb-4">
+          <button type="button" class="btn-x btn-soft-x" data-bs-dismiss="modal">Batal</button>
+          <button type="button" class="btn-x btn-danger-x" id="cfOk">Hapus</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pratinjau struk -->
+  <div class="modal fade" id="mPreview" tabindex="-1" aria-labelledby="pvTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header"><h2 class="modal-title" id="pvTitle">Bukti Transaksi</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+        <div class="modal-body preview-body" id="pvBody"></div>
+        <div class="modal-footer"><button type="button" class="btn-x btn-soft-x" data-bs-dismiss="modal"><i class="bi bi-x-lg"></i>Tutup</button><button type="button" class="btn-x btn-primary-x" id="pvDownload" disabled><i class="bi bi-download"></i>Unduh</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Drill-down diagram -->
+  <div class="modal fade modal-sheet" id="mDrill" tabindex="-1" aria-labelledby="drTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+      <div class="modal-content">
+        <div class="modal-header"><div><h2 class="modal-title" id="drTitle">Detail</h2><div class="text-2 small" id="drSub"></div></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+        <div class="modal-body" id="drBody"></div>
+        <div class="modal-footer"><button type="button" class="btn-x btn-primary-x" id="drGo"><i class="bi bi-receipt"></i>Lihat di Mutasi</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu "Lainnya" (ponsel) -->
+  <div class="modal fade modal-sheet" id="mMenu" tabindex="-1" aria-label="Menu lainnya" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header"><h2 class="modal-title">Menu</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+        <div class="modal-body"><div class="qa-grid" id="menuGrid" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin: buat / ubah pengguna -->
+  <div class="modal fade modal-sheet" id="mUser" tabindex="-1" aria-labelledby="usTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <form class="modal-content" id="formUser" novalidate>
+        <div class="modal-header"><h2 class="modal-title" id="usTitle">Buat Akun</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+        <div class="modal-body">
+          <div class="mb-3"><label class="form-label" for="usNama">Nama</label><input class="form-control" id="usNama" maxlength="40" required></div>
+          <div class="mb-3"><label class="form-label" for="usEmail">Email</label><input type="email" class="form-control" id="usEmail" maxlength="120" required></div>
+          <div class="mb-3"><label class="form-label" for="usPeran">Peran</label><select class="form-select" id="usPeran"><option>Pengguna</option><option>Super Admin</option></select></div>
+          <div class="mb-3"><label class="form-label" for="usMode">Mode akun</label><select class="form-select" id="usMode"><option>Privat</option><option>Bersama</option></select><div class="form-hint">Mode Bersama mengikuti izin grup, termasuk untuk data lama yang dibagikan.</div></div>
+          <div class="form-check form-switch" id="usAktifWrap" hidden><input class="form-check-input" type="checkbox" id="usAktif"><label class="form-check-label" for="usAktif">Akun aktif</label></div>
+          <div class="alert-soft info mt-2" id="usInfo"><i class="bi bi-envelope-paper"></i><span>Kode aktivasi berlaku tujuh hari. Undangan dikirim ke email pengguna.</span></div>
+        </div>
+        <div class="modal-footer"><button type="submit" class="btn-x btn-primary-x" id="usSave"><i class="bi bi-person-plus"></i>Buat Akun</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin: tampilkan kode undangan -->
+  <div class="modal fade" id="mKode" tabindex="-1" aria-labelledby="kdTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content text-center">
+        <div class="modal-body py-4" id="kdBody"></div>
+        <div class="modal-footer justify-content-center"><button type="button" class="btn-x btn-soft-x" id="kdCopy"><i class="bi bi-clipboard"></i>Salin kode</button><button type="button" class="btn-x btn-primary-x" data-bs-dismiss="modal">Selesai</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin: tampilan data privat (setelah PIN pemilik) -->
+  <div class="modal fade" id="mPrivat" tabindex="-1" aria-labelledby="pvtTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl modal-fullscreen-sm-down">
+      <div class="modal-content">
+        <div class="modal-header"><div><h2 class="modal-title" id="pvtTitle">Data Privat</h2><div class="text-2 small" id="pvtSub"></div></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+        <div class="modal-body" id="pvtBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toasts" class="toasts" aria-live="polite" aria-atomic="false"></div>
+
+<script src="./js/bootstrap.bundle.min.js"></script>
+<script src="./js/chart.min.js"></script>
+<script src="./js/ai-setup.js"></script>
+<script src="./js/app.js"></script>
+<script src="./js/tips.js"></script>
+<div id="noticeSync" hidden role="alert"><span></span> <button class="btn-x btn-sm-x" type="button">Coba lagi</button></div></body></html>
